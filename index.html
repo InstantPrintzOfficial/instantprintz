@@ -35,6 +35,7 @@ a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%;heigh
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M16.5 16.5L21 21"/></symbol>
@@ -129,7 +130,23 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
 <!-- GAME PAGE -->
 <style>
 .back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;color:var(--soft);text-decoration:none}.back:hover{color:var(--ink)}
-.glayout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:clamp(18px,3vw,32px);align-items:start}
+.glayout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.photobox{margin:0;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);aspect-ratio:4/3;display:grid;place-items:center}
+.photobox img{width:100%;height:100%;object-fit:contain}
+.photobox[hidden],.viewer[hidden]{display:none!important}
+.viewer .stage{height:auto;aspect-ratio:4/3}
+.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding:2px 2px 6px}
+.thumbs button{flex:none;width:78px;height:78px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:var(--card);cursor:pointer;color:var(--ink);font:inherit}
+.thumbs .t3d{display:grid;place-items:center;align-content:center;gap:2px;font-weight:700;font-size:.85rem;border-color:var(--lav2)}
+.thumbs .t3d .ico{width:26px;height:26px}
+.thumbs button[aria-pressed=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.desc{margin:0 0 4px;line-height:1.6}
+.flabel{display:block;font-weight:700;margin:18px 0 6px}
+.sizesel{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--lav2);background:var(--card);color:var(--ink);font:inherit;font-size:1rem;margin-bottom:16px;cursor:pointer}
+.dlrow{display:flex;gap:10px}.dlrow .bigdl{flex:1;width:auto}
+.bigheart{flex:none;width:64px;min-height:64px;border-radius:16px;border:1px solid var(--lav2);background:var(--card);display:grid;place-items:center;cursor:pointer;padding:0}
+.bigheart .ico{width:28px;height:28px;stroke:var(--heart)}.bigheart[aria-pressed=true] .ico{fill:var(--heart)}.bigheart:hover{background:var(--lav)}
 .panel{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .panel h1{font-size:clamp(1.5rem,2.6vw,1.9rem);margin-bottom:.35em}
 .panel .stats{padding:0 0 16px;margin-left:-2px}
@@ -151,13 +168,15 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
 .ctl button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .ctl button:hover{background:var(--lav)}
 .hint{position:absolute;right:14px;bottom:20px;z-index:1;color:var(--soft);font-size:.85rem}
-@media(max-width:860px){.glayout{grid-template-columns:1fr}.panel{position:static;order:-1}.hint{display:none}}
+@media(max-width:860px){.glayout{grid-template-columns:1fr}.panel{position:static}.hint{display:none}}
 </style>
 <section data-page="game" aria-labelledby="h-game">
   <div class="wrap">
     <a class="back" href="#games">← All games</a>
     <div class="glayout">
-      <div class="viewer">
+      <div class="media">
+      <figure class="photobox" id="photoBox"><img id="mainPic" alt=""></figure>
+      <div class="viewer" id="viewerBox" hidden>
         <div class="parts" role="group" aria-label="Choose what to view" id="partBtns"></div>
         <div class="stage" id="stage" role="img" aria-label="3D model">
           <div class="msg" id="vmsg">Loading 3D model…</div>
@@ -172,11 +191,16 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
           <button data-v="reset" aria-label="Reset view"><svg class="ico"><use href="#i-home"/></svg></button>
         </div>
       </div>
+      <div class="thumbs" id="thumbs" role="group" aria-label="Photos and 3D view"></div>
+      </div>
       <aside class="panel" aria-label="Download">
         <span class="free" style="font-size:1.05rem;padding:6px 14px;margin-bottom:12px">Free download</span>
         <h1 id="h-game" tabindex="-1"></h1>
         <div class="stats" id="gStats"></div>
-        <a class="bigdl" id="dlBtn" href="#" download style="text-decoration:none"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download free STL files</a>
+        <p class="desc" id="gDesc"></p>
+        <label class="flabel" for="sizeSel">Size</label>
+        <select class="sizesel" id="sizeSel"></select>
+        <div class="dlrow"><a class="bigdl" id="dlBtn" href="#" download style="text-decoration:none"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download STL</a><button class="bigheart" id="bigHeart" type="button" aria-pressed="false" aria-label="Like" title="Like"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
         <p class="fileinfo" id="fileinfo"></p>
         <p class="status" id="dlmsg" role="status" aria-live="polite"></p>
         <ul class="inc" aria-label="What’s included" id="incList"></ul>
@@ -248,12 +272,17 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--soft);font-si
 <script>
 {
 /* ================= content ================= */
+const PH=(g,n)=>(typeof BASE!=='undefined'?BASE:'')+'img/'+g+'/'+n+'.jpg';
+const SIZES=[{id:'regular',label:'Regular'},{id:'mini',label:'Mini',soon:true}];
 const TILE_ROT=48*Math.PI/180;
 /* braille / symbol finder for a matching tile: raised parts inside the tile border, in the tile's own upright frame */
 const tileClass=face=>(c,z,zmin,zmax,ctr)=>{const dx=c.x-ctr.x,dy=c.y-ctr.y,u=dx*Math.cos(TILE_ROT)-dy*Math.sin(TILE_ROT),v=dx*Math.sin(TILE_ROT)+dy*Math.cos(TILE_ROT);
   if(Math.abs(u)>10.3||Math.abs(v)>10.3)return null;if(zmax>face+.15&&zmax<=4.35&&z>face+.05)return 'dot';if(zmin>4.4)return 'sym';return null};
 const GAMES=[
- {id:'match',slug:'matching-game',name:'Braille Matching Game',img:BASE+'img/matching.jpg',
+ {id:'match',slug:'matching-game',name:'Braille Matching Game',
+  desc:'Eight square tiles, each with a raised symbol and a braille letter below it: heart, circle, plus, star, triangle, diamond, waves and #. A case with a braille-labelled sliding lid keeps every tile together.',
+  photos:[{src:PH('matching-game',1),alt:'Red tiles with raised symbols beside a white case with a braille sliding lid'},{src:PH('matching-game',2),alt:'Two sets of printed tiles, regular and mini, showing all eight symbols with braille'},{src:PH('matching-game',3),alt:'A regular and a mini heart tile side by side'},{src:PH('matching-game',4),alt:'Holding a heart tile above the other printed tiles'},{src:PH('matching-game',5),alt:'Two sets of tiles printed in pink and gold filament'}],
+  sizes:SIZES,img:BASE+'img/matching.jpg',
   zip:{url:BASE+'downloads/Braille_Matching_Game_stls.zip',name:'Braille_Matching_Game_stls.zip'},info:['10 files','ZIP','1.4 MB','100% free'],
   includes:[['Case',1],['Sliding lid',1],['Symbol tiles',8]],
   colors:{case:[0xf1efe9],lid:[0xf1efe9,0x1f2a2a],tile:[0xe8664a,0x2a1512,0xc4432b]},
@@ -280,7 +309,10 @@ const GAMES=[
    {id:'case',label:'Case',aria:'the empty storage case',items:[['case',0,0,0,Math.PI/2]]},
    {id:'lid',label:'Lid',aria:'the sliding lid with braille on top',items:[['lid',0,0,0,Math.PI/2]]}
   ]},
- {id:'ttt',slug:'tic-tac-toe',name:'Tactile Tic-Tac-Toe',img:BASE+'img/ttt-board.jpg',
+ {id:'ttt',slug:'tic-tac-toe',name:'Tactile Tic-Tac-Toe',
+  desc:'A tic-tac-toe set made to be played by touch. The board has nine deep wells that hold the pieces in place and braille around its edges. X and O pieces have different shapes, and each X carries braille, so players can tell them apart without looking.',
+  photos:[{src:PH('tic-tac-toe',1),alt:'Purple tactile tic-tac-toe board with yellow X and O pieces in its wells'},{src:PH('tic-tac-toe',2),alt:'Close-up of a yellow X piece with raised braille dots'},{src:PH('tic-tac-toe',3),alt:'The full board held in a hand, with braille along two sides'},{src:PH('tic-tac-toe',4),alt:'Braille dots along the side of the purple board'},{src:PH('tic-tac-toe',5),alt:'Another view of the braille on the board edge'},{src:PH('tic-tac-toe',6),alt:'Lifting an X piece out of the board'}],
+  sizes:SIZES,img:BASE+'img/ttt-board.jpg',
   zip:{url:BASE+'downloads/Tactile_Tic_Tac_Toe_stls.zip',name:'Tactile_Tic_Tac_Toe_stls.zip'},info:['11 files','ZIP','405 KB','100% free'],
   includes:[['Board',1],['X piece',5],['O piece',5]],
   colors:{board:[0x7258d6,0x1d1438],piece:[0xe6c25a,0x2b1d63]},
@@ -421,13 +453,29 @@ function renderGame(){
     return `<li><div class="meta"><b>${esc(c.name||'Someone')}</b><span>${d?esc(d.toLocaleDateString()):'Just now'}</span>${mine(c)?`<button class="del" data-del="${esc(c.id)}">Delete</button>`:''}</div><p>${esc(String(c.text||''))}</p></li>`}).join('');
 }
 function renderAll(){renderCards();renderGame()}
-function fillGamePage(){
-  $('h-game').textContent=G.name;
+let media=0,sizeId='regular';
+function applySize(){const s=G.sizes.find(x=>x.id===sizeId)||G.sizes[0];G.zip0=G.zip0||G.zip;G.info0=G.info0||G.info;G.zip=s.zip||G.zip0;G.info=s.info||G.info0;
   $('fileinfo').innerHTML=G.info.map(t=>`<span>${esc(t)}</span>`).join('');
+  const d=$('dlBtn');if(d.tagName==='A'){d.href=G.zip.url;d.setAttribute('download',G.zip.name)}}
+function setMedia(i){media=i;const ph=$('photoBox'),vb=$('viewerBox');
+  $('thumbs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===String(i)));
+  if(i==='3d'){ph.hidden=true;vb.hidden=false;initViewer();if(V){V.fit();V.wake()}}
+  else{const p=G.photos[i]||G.photos[0];vb.hidden=true;ph.hidden=false;const im=$('mainPic');im.src=p.src;im.alt=p.alt}}
+function fillGamePage(){
+  $('h-game').textContent=G.name;$('gDesc').textContent=G.desc||'';
   $('incList').innerHTML=G.includes.map(([n,c])=>`<li><span>${esc(n)}</span><b>× ${c}</b></li>`).join('');
   $('partBtns').innerHTML=G.views.map((v,i)=>`<button data-view="${v.id}" aria-pressed="${i===0}">${esc(v.label)}</button>`).join('');
-  $('dlBtn').href=G.zip.url;$('dlBtn').setAttribute('download',G.zip.name);$('dlmsg').textContent='';$('rateMsg').textContent='';
+  $('sizeSel').innerHTML=G.sizes.map(s=>`<option value="${s.id}"${s.soon?' disabled':''}>${esc(s.label)}${s.soon?' (coming soon)':''}</option>`).join('');
+  sizeId=G.sizes[0].id;$('sizeSel').value=sizeId;applySize();
+  $('thumbs').innerHTML=G.photos.map((p,i)=>`<button type="button" data-m="${i}" aria-label="Photo ${i+1}: ${esc(p.alt)}"><img src="${p.src}" alt="" loading="lazy"></button>`).join('')+`<button type="button" data-m="3d" class="t3d" aria-label="3D view"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg><span>3D</span></button>`;
+  $('bigHeart').dataset.like=G.id;
+  $('dlmsg').textContent='';$('rateMsg').textContent='';
+  setMedia(0);
 }
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMedia(b.dataset.m==='3d'?'3d':+b.dataset.m)});
+$('sizeSel').addEventListener('change',e=>{sizeId=e.target.value;applySize()});
+function syncBigHeart(){const h=document.querySelector('#gStats .hbtn'),b=$('bigHeart');if(!h)return;const on=h.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Unlike':'Like');b.title=on?'Unlike':'Like'}
+new MutationObserver(syncBigHeart).observe($('gStats'),{childList:true});
 
 /* stars input */
 const starset=$('starset');
@@ -469,7 +517,7 @@ function route(){
   if(!first){window.scrollTo(0,0);const h=document.querySelector('[data-page="'+page+'"] h1');if(h)h.focus()}
   first=false;
   if(page==='home')requestAnimationFrame(()=>go(cur));
-  if(page==='game'){initViewer();watchComments();if(V)V.wake()}
+  if(page==='game'){watchComments();if(V&&media==='3d')V.wake()}
 }
 window.addEventListener('hashchange',route);
 $('skipLink').addEventListener('click',e=>{e.preventDefault();const h=document.querySelector('[data-page].on h1');(h||$('main')).focus()});
@@ -554,7 +602,7 @@ function initViewer(){
   V={renderer,scene,cam,controls,pivot,inner,key,ground,home:null,raf:0};
   V.render=()=>renderer.render(scene,cam);
   const page=document.querySelector('[data-page="game"]');
-  const tick=()=>{if(!page.classList.contains('on')||document.hidden){V.raf=0;return}controls.update();V.render();V.raf=requestAnimationFrame(tick)};
+  const tick=()=>{if(!page.classList.contains('on')||document.hidden||$('viewerBox').hidden){V.raf=0;return}controls.update();V.render();V.raf=requestAnimationFrame(tick)};
   V.wake=()=>{if(!V.raf)V.raf=requestAnimationFrame(tick)};
   document.addEventListener('visibilitychange',()=>V.wake());
   controls.addEventListener('start',()=>setSpin(false));
