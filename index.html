@@ -54,6 +54,14 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px}
 nav a{display:block;padding:10px 12px;border-radius:999px;text-decoration:none;min-height:44px}
 nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav);font-weight:700}
+.dd{position:relative}
+.ddbtn{display:flex;align-items:center;gap:6px;min-height:44px;padding:10px 12px;border:0;border-radius:999px;background:none;color:inherit;font:inherit;cursor:pointer}
+.ddbtn:hover,.ddbtn.cur{background:var(--lav)}.ddbtn.cur{font-weight:700}
+.ddbtn svg{width:12px;height:12px;transition:transform .15s}.ddbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:240px;list-style:none;margin:0;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px rgba(60,35,20,.14);display:block!important}
+.ddmenu[hidden]{display:none!important}
+.ddmenu a{display:block;padding:12px 14px;border-radius:10px;white-space:nowrap}
+.ddmenu small{display:block;color:var(--soft);font-size:.85rem;font-weight:400}
 </style>
 <a class="skip" href="#main" id="skipLink">Skip to main content</a>
 <header>
@@ -61,8 +69,12 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
     <a class="name" href="#home"><i aria-hidden="true"><b class="f"></b><b></b><b class="f"></b><b class="f"></b><b></b><b></b></i>InstantPrintz</a>
     <nav aria-label="Main"><ul>
       <li><a href="#home">Home</a></li>
-      <li><a href="#games">Games</a></li>
-      <li><a href="#why-us">Why Us</a></li>
+      <li class="dd"><button type="button" class="ddbtn" id="gamesBtn" aria-expanded="false" aria-controls="gamesMenu">Games<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="ddmenu" id="gamesMenu" hidden>
+          <li><a href="#games">Download game files<small>Free STL files to print yourself</small></a></li>
+          <li><a href="#shop">Purchase physical games<small>Printed and shipped to you</small></a></li>
+        </ul></li>
+      <li><a href="#my-why">My Why</a></li>
       <li><a href="#about">About</a></li>
     </ul></nav>
   </div>
@@ -288,8 +300,22 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
   </div>
 </section>
 
-<section data-page="why-us" aria-labelledby="h-why">
-  <div class="wrap"><h1 id="h-why" tabindex="-1">Why Us</h1></div>
+<style>
+.shopcard .soon{position:absolute;top:10px;left:10px;display:inline-flex;padding:4px 12px;border-radius:999px;background:#fde9c9;color:#7a5440;font-weight:700;font-size:.95rem;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.shopcard .cover{position:relative}
+.shopcard .buy{margin:4px 14px 14px;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:0;background:var(--lav);color:var(--soft);font:inherit;font-weight:700}
+.shopnote{color:var(--soft);margin:-6px 0 22px;max-width:60ch}
+</style>
+<section data-page="shop" aria-labelledby="h-shop">
+  <div class="wrap">
+    <h1 id="h-shop" tabindex="-1">Purchase physical games</h1>
+    <p class="shopnote">Don’t have a 3D printer? Printed sets will be available here soon.</p>
+    <div class="cards" id="shopCards"></div>
+  </div>
+</section>
+
+<section data-page="my-why" aria-labelledby="h-why">
+  <div class="wrap"><h1 id="h-why" tabindex="-1">My Why</h1></div>
 </section>
 
 <section data-page="about" aria-labelledby="h-about">
@@ -552,10 +578,18 @@ const heroRO=new ResizeObserver(()=>drawCallout());heroRO.observe(document.query
 $('heroSides').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)showHero(+b.dataset.h)});
 showHero(0);
 
+/* ================= games menu ================= */
+const gBtn=$('gamesBtn'),gMenu=$('gamesMenu');
+function closeGamesMenu(){gMenu.hidden=true;gBtn.setAttribute('aria-expanded','false')}
+gBtn.addEventListener('click',e=>{e.stopPropagation();const open=gMenu.hidden;gMenu.hidden=!open;gBtn.setAttribute('aria-expanded',String(open));if(open)gMenu.querySelector('a').focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeGamesMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!gMenu.hidden){closeGamesMenu();gBtn.focus()}});
+$('shopCards').innerHTML=GAMES.map(g=>`<article class="mcard shopcard"><a class="cover" href="#${g.slug}" tabindex="-1" aria-hidden="true"><img src="${g.img}" width="1200" height="900" alt="" loading="lazy"><span class="soon">Coming soon</span></a><h3><a href="#${g.slug}">${esc(g.name)}</a></h3><button class="buy" type="button" disabled>Printed sets coming soon</button></article>`).join('');
+
 /* ================= routing ================= */
 const pages=[...document.querySelectorAll('[data-page]')];
-const titles={home:'Home',games:'Games','why-us':'Why Us',about:'About'};
-const alias={'stl-files':'games','stl-tic-tac-toe':'tic-tac-toe',research:'why-us'};
+const titles={home:'Home',games:'Games',shop:'Purchase physical games','my-why':'My Why',about:'About'};
+const alias={'stl-files':'games','stl-tic-tac-toe':'tic-tac-toe',research:'my-why','why-us':'my-why'};
 let first=true;
 function route(){
   let id=location.hash.slice(1);id=alias[id]||id;
@@ -563,6 +597,7 @@ function route(){
   if(page==='game'&&G!==bySlug[id]){G=bySlug[id];fillGamePage();renderGame();if(V)loadGame()}
   pages.forEach(p=>p.classList.toggle('on',p.dataset.page===page));
   const navId=page==='game'?'games':page;
+  $('gamesBtn').classList.toggle('cur',navId==='games'||navId==='shop');closeGamesMenu();
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navId)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.title=(page==='home'?'':(page==='game'?G.name:titles[page])+' · ')+'InstantPrintz';
   if(!first){window.scrollTo(0,0);const h=document.querySelector('[data-page="'+page+'"] h1');if(h)h.focus()}
