@@ -311,7 +311,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--soft);font-si
 <script>
 {
 /* ================= content ================= */
-const PH=(g,n)=>(typeof BASE!=='undefined'?BASE:'')+'img/'+g+'/'+n+'.jpg';
+const PH=(g,n)=>(typeof BASE!=='undefined'?BASE:'')+'img%202/'+g+'/'+n+'.jpg';
 const SIZES=[{id:'regular',label:'Regular'},{id:'mini',label:'Mini',soon:true}];
 const TILE_ROT=48*Math.PI/180;
 /* braille / symbol finder for a matching tile: raised parts inside the tile border, in the tile's own upright frame */
@@ -536,7 +536,7 @@ const HERO=[
 const ZOOM=4.2;
 let heroI=0;
 function showHero(i){heroI=i;const h=HERO[i];$('heroImg').src=h.src;$('heroImg').alt=h.alt;
-  const L=$('hLoupe');L.style.backgroundImage=`url("${(typeof BASE!=='undefined'?BASE:'')}img/hero/zoom-${i+1}.jpg")`;
+  const L=$('hLoupe');L.style.backgroundImage=`url("${(typeof BASE!=='undefined'?BASE:'')}hero/zoom-${i+1}.jpg")`;
   L.setAttribute('aria-label','Zoomed in: '+h.zoom);
   const T=$('hTarget');T.style.left=`calc(10px + ${h.fx} * (100% - 20px))`;T.style.top=`calc(10px + ${h.fy} * (100% - 20px))`;requestAnimationFrame(drawCallout);
   $('heroSides').innerHTML=HERO.map((x,k)=>k===i?'':`<button type="button" data-h="${k}" aria-label="Show ${esc(x.b)}"><img src="${x.src}" alt=""></button>`).join('')}
