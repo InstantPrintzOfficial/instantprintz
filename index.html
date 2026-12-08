@@ -130,13 +130,14 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
 <!-- GAME PAGE -->
 <style>
 .back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;color:var(--soft);text-decoration:none}.back:hover{color:var(--ink)}
-.glayout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:clamp(20px,3.5vw,44px);align-items:start}
-.photobox{margin:0;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);aspect-ratio:4/3;display:grid;place-items:center}
-.photobox img{width:100%;height:100%;object-fit:contain}
+.glayout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);grid-template-areas:"media panel" "reviews panel";grid-template-rows:auto 1fr;gap:clamp(20px,3.5vw,44px) clamp(20px,3.5vw,44px);align-items:start}
+.media{grid-area:media}.panel{grid-area:panel;align-self:start}
+.photobox{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#f2f1ee;border:1px solid var(--line);aspect-ratio:1/1}
+.photobox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .photobox[hidden],.viewer[hidden]{display:none!important}
-.viewer .stage{height:auto;aspect-ratio:4/3}
-.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding:2px 2px 6px}
-.thumbs button{flex:none;width:78px;height:78px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:var(--card);cursor:pointer;color:var(--ink);font:inherit}
+.viewer .stage{height:auto;aspect-ratio:1/1}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin-top:12px}
+.thumbs button{aspect-ratio:1/1;width:100%;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:var(--card);cursor:pointer;color:var(--ink);font:inherit}
 .thumbs .t3d{display:grid;place-items:center;align-content:center;gap:2px;font-weight:700;font-size:.85rem;border-color:var(--lav2)}
 .thumbs .t3d .ico{width:26px;height:26px}
 .thumbs button[aria-pressed=true]{border-color:var(--ink)}
@@ -168,7 +169,7 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
 .ctl button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .ctl button:hover{background:var(--lav)}
 .hint{position:absolute;right:14px;bottom:20px;z-index:1;color:var(--soft);font-size:.85rem}
-@media(max-width:860px){.glayout{grid-template-columns:1fr}.panel{position:static}.hint{display:none}}
+@media(max-width:860px){.glayout{grid-template-columns:1fr;grid-template-areas:"media" "panel" "reviews";grid-template-rows:auto}.panel{position:static}.hint{display:none}}
 </style>
 <section data-page="game" aria-labelledby="h-game">
   <div class="wrap">
@@ -205,10 +206,24 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
         <p class="status" id="dlmsg" role="status" aria-live="polite"></p>
         <ul class="inc" aria-label="What’s included" id="incList"></ul>
       </aside>
+    <section class="reviews" aria-labelledby="h-rev">
+      <h2 id="h-rev">Ratings &amp; comments</h2>
+      <div class="rate">
+        <fieldset class="starset" id="starset"><legend>Your rating</legend></fieldset>
+        <span class="status" id="rateMsg" style="margin:0" aria-live="polite"></span>
+      </div>
+      <p class="authrow" id="authRow"></p>
+      <form class="cform" id="cform">
+        <label for="ctext" style="display:block;font-weight:700;margin-bottom:6px">Leave a comment</label>
+        <textarea id="ctext" maxlength="1000"></textarea>
+        <div class="row"><small id="cnote"></small><button class="btn" type="submit" id="cpost">Post</button></div>
+      </form>
+      <ul class="clist" id="clist"></ul>
+    </section>
     </div>
 
 <style>
-.reviews{margin-top:clamp(32px,5vw,56px);max-width:760px}
+.reviews{grid-area:reviews;margin-top:6px;min-width:0}
 .rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:16px}
 .starset{display:flex;border:0;margin:0;padding:0}
 .starset legend{float:left;font-weight:700;margin-right:10px;line-height:44px}
@@ -232,20 +247,6 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
 .gbtn{background:var(--card);border:1px solid var(--lav2)}
 .clist .empty{background:none;border:0;padding:0;color:var(--soft)}
 </style>
-    <section class="reviews" aria-labelledby="h-rev">
-      <h2 id="h-rev">Ratings &amp; comments</h2>
-      <div class="rate">
-        <fieldset class="starset" id="starset"><legend>Your rating</legend></fieldset>
-        <span class="status" id="rateMsg" style="margin:0" aria-live="polite"></span>
-      </div>
-      <p class="authrow" id="authRow"></p>
-      <form class="cform" id="cform">
-        <label for="ctext" style="display:block;font-weight:700;margin-bottom:6px">Leave a comment</label>
-        <textarea id="ctext" maxlength="1000"></textarea>
-        <div class="row"><small id="cnote"></small><button class="btn" type="submit" id="cpost">Post</button></div>
-      </form>
-      <ul class="clist" id="clist"></ul>
-    </section>
   </div>
 </section>
 
