@@ -357,12 +357,12 @@ async function toggleLike(g){
   const was=!!mineLike[g],c=cnt(g);mineLike[g]=!was;c.likes=Math.max(0,c.likes+(was?-1:1));renderAll();
   try{const u=await ensureUser(),ref=F.doc(fdb,'games',g,'likes',u.uid);
     if(was)await F.deleteDoc(ref);else await F.setDoc(ref,{at:F.serverTimestamp()});
-  }catch(e){mineLike[g]=was;toast('Couldn’t save your like.');refreshCounts(g)}
+  }catch(e){mineLike[g]=was;c.likes=Math.max(0,c.likes+(was?1:-1));renderAll();toast(why(e,'Couldn’t save your like.'));refreshCounts(g)}
 }
 async function rate(g,n){
   if(!F)return;mineRate[g]=n;renderGame();
   try{const u=await ensureUser();await F.setDoc(F.doc(fdb,'games',g,'ratings',u.uid),{stars:n});$('rateMsg').textContent='Thanks for rating.';refreshCounts(g)}
-  catch(e){$('rateMsg').textContent='Couldn’t save your rating.'}
+  catch(e){mineRate[g]=0;renderGame();$('rateMsg').textContent=why(e,'Couldn’t save your rating.')}
 }
 async function googleSignIn(){
   if(!F)return;const p=new F.GoogleAuthProvider();
@@ -372,8 +372,16 @@ async function googleSignIn(){
       catch(e){if(e.code==='auth/credential-already-in-use'||e.code==='auth/email-already-in-use'){const cred=F.GoogleAuthProvider.credentialFromError(e);const r=await F.signInWithCredential(auth,cred);user=r.user}else throw e}
     }else{const r=await F.signInWithPopup(auth,p);user=r.user}
     await loadMine();renderAll();
-  }catch(e){if(!e||(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'))toast('Sign-in didn’t work. Please try again.')}
+  }catch(e){const c=e&&e.code;if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
+    if(c==='auth/popup-blocked'){toast('Your browser blocked the sign-in window. Allow pop-ups for this site and try again.');return}
+    toast(why(e,'Sign-in didn’t work. Please try again.'))}
 }
+/* plain-language reason for common Firebase errors (code shown so problems can be traced) */
+function why(e,base){const c=(e&&e.code)||'';
+  if(c.includes('permission-denied'))return base+' (the database rules are blocking it)';
+  if(c==='auth/unauthorized-domain')return 'Sign-in isn’t allowed on this web address yet (add it under Authorized domains in Firebase).';
+  if(c==='auth/operation-not-allowed'||c==='auth/admin-restricted-operation')return base+' (that sign-in type is switched off in Firebase)';
+  return base+(c?' ('+c+')':'')}
 async function googleSignOut(){try{await F.signOut(auth)}catch(e){}user=null;await loadMine();renderAll()}
 async function postComment(g,t){
   try{await F.addDoc(F.collection(fdb,'games',g,'comments'),{uid:user.uid,name:gName().slice(0,80),text:t.slice(0,1000),at:F.serverTimestamp()});refreshCounts(g)}
