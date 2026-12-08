@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- InstantPrintz website for GitHub Pages. Photos and STL files live in the upload-to-github folder. -->
 <script>const BASE='upload-to-github/';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InstantPrintz</title>
@@ -26,7 +25,6 @@ a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%;heigh
 .btn:hover{background:var(--butter)}.btn:disabled{opacity:.55;cursor:default}
 .ico{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-[tabindex="-1"]:focus{outline:none}
 [data-page]{display:none;padding:clamp(24px,4.5vw,56px) 0}[data-page].on{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -177,13 +175,53 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
       <aside class="panel" aria-label="Download">
         <span class="free" style="font-size:1.05rem;padding:6px 14px;margin-bottom:12px">Free download</span>
         <h1 id="h-game" tabindex="-1"></h1>
-        <div style="height:14px"></div>
-        <a class="bigdl" id="dlBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download free STL files</a>
+        <div class="stats" id="gStats"></div>
+        <a class="bigdl" id="dlBtn" href="#" download style="text-decoration:none"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download free STL files</a>
         <p class="fileinfo" id="fileinfo"></p>
-                <ul class="inc" aria-label="What’s included" id="incList"></ul>
+        <p class="status" id="dlmsg" role="status" aria-live="polite"></p>
+        <ul class="inc" aria-label="What’s included" id="incList"></ul>
       </aside>
     </div>
 
+<style>
+.reviews{margin-top:clamp(32px,5vw,56px);max-width:760px}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:16px}
+.starset{display:flex;border:0;margin:0;padding:0}
+.starset legend{float:left;font-weight:700;margin-right:10px;line-height:44px}
+.starset input{position:absolute;opacity:0;width:1px;height:1px}
+.starset label{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.starset label .ico{width:30px;height:30px;stroke:var(--star);stroke-width:1.6}
+.starset label.lit .ico{fill:var(--star)}
+.starset input:focus-visible+label{outline:3px solid var(--focus);border-radius:8px}
+.cform textarea{width:100%;min-height:96px;padding:12px 14px;border-radius:12px;border:1px solid var(--lav2);background:var(--card);color:var(--ink);font:inherit;font-size:1rem;resize:vertical}
+.cform .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.cform .row small{color:var(--soft)}
+.clist{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.clist li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.clist .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--soft);font-size:.9rem;margin-bottom:4px}
+.clist .meta b{color:var(--ink)}
+.clist .mini{display:inline-flex;gap:1px}.clist .mini .ico{width:.95em;height:.95em;stroke:var(--star)}.clist .mini .on{fill:var(--star)}
+.clist p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.clist .del{margin-left:auto;border:0;background:none;color:var(--soft);font:inherit;font-size:.9rem;cursor:pointer;min-height:36px;text-decoration:underline}
+.authrow{margin:0 0 12px;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.linkbtn{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.gbtn{background:var(--card);border:1px solid var(--lav2)}
+.clist .empty{background:none;border:0;padding:0;color:var(--soft)}
+</style>
+    <section class="reviews" aria-labelledby="h-rev">
+      <h2 id="h-rev">Ratings &amp; comments</h2>
+      <div class="rate">
+        <fieldset class="starset" id="starset"><legend>Your rating</legend></fieldset>
+        <span class="status" id="rateMsg" style="margin:0" aria-live="polite"></span>
+      </div>
+      <p class="authrow" id="authRow"></p>
+      <form class="cform" id="cform">
+        <label for="ctext" style="display:block;font-weight:700;margin-bottom:6px">Leave a comment</label>
+        <textarea id="ctext" maxlength="1000"></textarea>
+        <div class="row"><small id="cnote"></small><button class="btn" type="submit" id="cpost">Post</button></div>
+      </form>
+      <ul class="clist" id="clist"></ul>
+    </section>
   </div>
 </section>
 
@@ -268,19 +306,131 @@ const $=id=>document.getElementById(id);
 let toastT=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),3200)}
 let G=GAMES[0];
 
+/* ================= shared stats (Firebase) ================= */
+const FB_CONFIG={apiKey:"AIzaSyAPQgPS3WrtXOKY1cWm6BeEwU8gG89f2-E",authDomain:"instantprintz-7ebd0.firebaseapp.com",projectId:"instantprintz-7ebd0",storageBucket:"instantprintz-7ebd0.firebasestorage.app",messagingSenderId:"1044281729278",appId:"1:1044281729278:web:3372956c788cd7be1005af"};
+const FBV='https://www.gstatic.com/firebasejs/10.12.2/';
+let F=null,fdb=null,auth=null,user=null,loaded=false,creating=false;
+const counts={},mineLike={},mineRate={};let comments=[],commentsFor=null,unsubC=null;
+const isGoogle=()=>!!(user&&user.providerData&&user.providerData.some(p=>p.providerId==='google.com'));
+const gName=()=>(user&&(user.displayName||(user.providerData.find(p=>p.providerId==='google.com')||{}).displayName))||'Someone';
+const cnt=g=>counts[g]||(counts[g]={likes:0,rN:0,rAvg:null,dl:0,cN:0});
+async function startData(){
+  try{
+    const [A,Au,Fs]=await Promise.all([import(FBV+'firebase-app.js'),import(FBV+'firebase-auth.js'),import(FBV+'firebase-firestore.js')]);
+    F={...Au,...Fs};const app=A.initializeApp(FB_CONFIG);auth=F.getAuth(app);fdb=F.getFirestore(app);
+  }catch(e){loaded=true;renderAll();return}
+  F.onAuthStateChanged(auth,async u=>{user=u;if(creating)return;await loadMine();renderAll()});
+  await Promise.all(GAMES.map(g=>refreshCounts(g.id)));
+  loaded=true;renderAll();watchComments();
+}
+async function refreshCounts(g){
+  if(!fdb)return;
+  try{
+    const c=p=>F.collection(fdb,'games',g,p);
+    const [l,r,d,cm]=await Promise.all([
+      F.getCountFromServer(c('likes')),
+      F.getAggregateFromServer(c('ratings'),{n:F.count(),avg:F.average('stars')}),
+      F.getAggregateFromServer(c('downloads'),{s:F.sum('n')}),
+      F.getCountFromServer(c('comments'))]);
+    counts[g]={likes:l.data().count,rN:r.data().n,rAvg:r.data().avg,dl:d.data().s||0,cN:cm.data().count};
+  }catch(e){}
+  renderAll();
+}
+async function loadMine(){
+  for(const g of GAMES){mineLike[g.id]=false;mineRate[g.id]=0}
+  if(!user||!fdb)return;
+  await Promise.all(GAMES.map(async g=>{try{
+    const [l,r]=await Promise.all([F.getDoc(F.doc(fdb,'games',g.id,'likes',user.uid)),F.getDoc(F.doc(fdb,'games',g.id,'ratings',user.uid))]);
+    mineLike[g.id]=l.exists();mineRate[g.id]=r.exists()?+r.data().stars||0:0}catch(e){}}));
+}
+async function ensureUser(){
+  if(user)return user;creating=true;
+  try{const r=await F.signInAnonymously(auth);user=r.user;return user}finally{creating=false}
+}
+function watchComments(){
+  if(!fdb||commentsFor===G.id)return;if(unsubC)unsubC();const g=G.id;commentsFor=g;comments=[];
+  unsubC=F.onSnapshot(F.query(F.collection(fdb,'games',g,'comments'),F.orderBy('at','desc'),F.limit(100)),s=>{
+    if(g!==G.id)return;comments=s.docs.map(d=>({id:d.id,...d.data()}));renderGame()},()=>{});
+}
+async function toggleLike(g){
+  if(!F){toast('Likes are still loading, try again in a moment.');return}
+  const was=!!mineLike[g],c=cnt(g);mineLike[g]=!was;c.likes=Math.max(0,c.likes+(was?-1:1));renderAll();
+  try{const u=await ensureUser(),ref=F.doc(fdb,'games',g,'likes',u.uid);
+    if(was)await F.deleteDoc(ref);else await F.setDoc(ref,{at:F.serverTimestamp()});
+  }catch(e){mineLike[g]=was;toast('Couldn’t save your like.');refreshCounts(g)}
+}
+async function rate(g,n){
+  if(!F)return;mineRate[g]=n;renderGame();
+  try{const u=await ensureUser();await F.setDoc(F.doc(fdb,'games',g,'ratings',u.uid),{stars:n});$('rateMsg').textContent='Thanks for rating.';refreshCounts(g)}
+  catch(e){$('rateMsg').textContent='Couldn’t save your rating.'}
+}
+async function googleSignIn(){
+  if(!F)return;const p=new F.GoogleAuthProvider();
+  try{
+    if(user&&user.isAnonymous){
+      try{const r=await F.linkWithPopup(user,p);user=r.user}
+      catch(e){if(e.code==='auth/credential-already-in-use'||e.code==='auth/email-already-in-use'){const cred=F.GoogleAuthProvider.credentialFromError(e);const r=await F.signInWithCredential(auth,cred);user=r.user}else throw e}
+    }else{const r=await F.signInWithPopup(auth,p);user=r.user}
+    await loadMine();renderAll();
+  }catch(e){if(!e||(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'))toast('Sign-in didn’t work. Please try again.')}
+}
+async function googleSignOut(){try{await F.signOut(auth)}catch(e){}user=null;await loadMine();renderAll()}
+async function postComment(g,t){
+  try{await F.addDoc(F.collection(fdb,'games',g,'comments'),{uid:user.uid,name:gName().slice(0,80),text:t.slice(0,1000),at:F.serverTimestamp()});refreshCounts(g)}
+  catch(e){$('cnote').textContent='Couldn’t post your comment.'}
+}
+async function deleteComment(g,id){try{await F.deleteDoc(F.doc(fdb,'games',g,'comments',id));refreshCounts(g)}catch(e){toast('Couldn’t delete that comment.')}}
+async function countDownload(g){if(!F)return;try{const u=await ensureUser();await F.setDoc(F.doc(fdb,'games',g,'downloads',u.uid),{n:F.increment(1)},{merge:true});refreshCounts(g)}catch(e){}}
+
 /* ================= rendering ================= */
+const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+'k':String(n);
+function statsHTML(g,name){
+  const c=counts[g],liked=!!mineLike[g],v=k=>c?fmt(c[k]):'–',r=c&&c.rN?(+c.rAvg).toFixed(1):'–';
+  return `<button class="hbtn" data-like="${g}" aria-pressed="${liked}" title="${liked?'Unlike':'Like'}"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>${v('likes')}<span class="sr"> likes. ${liked?'You like':'Like'} ${esc(name)}</span></button>`+
+    `<span class="s" title="Average rating"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>${r}<span class="sr"> average from ${c?c.rN:0} ${c&&c.rN===1?'rating':'ratings'}</span></span>`+
+    `<span title="Downloads"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>${v('dl')}<span class="sr"> downloads</span></span>`+
+    `<span title="Comments"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>${v('cN')}<span class="sr"> comments</span></span>`;
+}
 function renderCards(){
   document.querySelectorAll('[data-cards]').forEach(el=>{
-    el.innerHTML=GAMES.map(g=>`<article class="mcard"><a class="cover" href="#${g.slug}" tabindex="-1" aria-hidden="true"><img src="${g.img}" width="1200" height="900" alt="" loading="lazy"><span class="free">Free</span></a><h3 style="margin-bottom:14px"><a href="#${g.slug}">${esc(g.name)}</a><span class="sr"> (free download)</span></h3></article>`).join('');
+    el.innerHTML=GAMES.map(g=>`<article class="mcard"><a class="cover" href="#${g.slug}" tabindex="-1" aria-hidden="true"><img src="${g.img}" width="1200" height="900" alt="" loading="lazy"><span class="free">Free</span></a><h3><a href="#${g.slug}">${esc(g.name)}</a><span class="sr"> (free download)</span></h3><div class="stats">${statsHTML(g.id,g.name)}</div></article>`).join('');
   });
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-like]');if(b)toggleLike(b.dataset.like)});
+function renderGame(){
+  const g=G.id;
+  $('gStats').innerHTML=statsHTML(g,G.name);
+  const my=+mineRate[g]||0;
+  document.querySelectorAll('#starset input').forEach(i=>{i.checked=+i.value===my;i.disabled=!F});
+  paintStars(my);
+  const ok=isGoogle();
+  $('authRow').innerHTML=!F?'':ok?`Commenting as <b>${esc(gName())}</b> · <button type="button" class="linkbtn" id="signOut">Sign out</button>`:`<button type="button" class="btn gbtn" id="signIn">Sign in with Google to comment</button>`;
+  $('ctext').disabled=$('cpost').disabled=!ok;
+  $('cnote').textContent=!F?(loaded?'Comments can’t load right now.':'Loading…'):ok?'Your Google name shows next to your comment.':'';
+  const list=$('clist'),mine=c=>user&&c.uid===user.uid;
+  if(!comments.length||commentsFor!==g){list.innerHTML=`<li class="empty">${loaded?'No comments yet.':'Loading comments…'}</li>`;return}
+  list.innerHTML=comments.map(c=>{const d=c.at&&c.at.toDate?c.at.toDate():null;
+    return `<li><div class="meta"><b>${esc(c.name||'Someone')}</b><span>${d?esc(d.toLocaleDateString()):'Just now'}</span>${mine(c)?`<button class="del" data-del="${esc(c.id)}">Delete</button>`:''}</div><p>${esc(String(c.text||''))}</p></li>`}).join('');
+}
+function renderAll(){renderCards();renderGame()}
 function fillGamePage(){
   $('h-game').textContent=G.name;
   $('fileinfo').innerHTML=G.info.map(t=>`<span>${esc(t)}</span>`).join('');
   $('incList').innerHTML=G.includes.map(([n,c])=>`<li><span>${esc(n)}</span><b>× ${c}</b></li>`).join('');
   $('partBtns').innerHTML=G.views.map((v,i)=>`<button data-view="${v.id}" aria-pressed="${i===0}">${esc(v.label)}</button>`).join('');
-  $('dlBtn').href=G.zip.url;$('dlBtn').setAttribute('download',G.zip.name);
+  $('dlBtn').href=G.zip.url;$('dlBtn').setAttribute('download',G.zip.name);$('dlmsg').textContent='';$('rateMsg').textContent='';
 }
+
+/* stars input */
+const starset=$('starset');
+starset.insertAdjacentHTML('beforeend',[1,2,3,4,5].map(n=>`<input type="radio" name="rate" id="r${n}" value="${n}"><label for="r${n}" data-n="${n}"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span class="sr">${n} star${n>1?'s':''}</span></label>`).join(''));
+function paintStars(n){starset.querySelectorAll('label').forEach(l=>l.classList.toggle('lit',+l.dataset.n<=n))}
+starset.addEventListener('mouseover',e=>{const l=e.target.closest('label');if(l&&F)paintStars(+l.dataset.n)});
+starset.addEventListener('mouseleave',()=>paintStars(+mineRate[G.id]||0));
+starset.addEventListener('change',e=>{const n=+e.target.value;if(n>=1&&n<=5&&mineRate[G.id]!==n)rate(G.id,n)});
+$('cform').addEventListener('submit',e=>{e.preventDefault();const t=$('ctext').value.trim();if(!t||!isGoogle())return;$('ctext').value='';postComment(G.id,t)});
+$('clist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)deleteComment(G.id,b.dataset.del)});
+$('authRow').addEventListener('click',e=>{if(e.target.closest('#signIn'))googleSignIn();if(e.target.closest('#signOut'))googleSignOut()});
 
 /* ================= banner ================= */
 const track=$('track'),bDots=$('bDots');
@@ -299,15 +449,11 @@ markDots();
 const pages=[...document.querySelectorAll('[data-page]')];
 const titles={home:'Home',games:'Games',research:'Research',about:'About'};
 const alias={'stl-files':'games','stl-tic-tac-toe':'tic-tac-toe'};
-/* Google Sites blocks normal page links inside an embed, so the page switches views itself */
-let curId='';try{curId=location.hash.slice(1)}catch(e){}
-function nav(id){curId=id;try{history.replaceState(null,'','#'+id)}catch(e){}route()}
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.id==='skipLink')return;e.preventDefault();nav(a.getAttribute('href').slice(1)||'home')});
 let first=true;
 function route(){
-  let id=curId;id=alias[id]||id;
+  let id=location.hash.slice(1);id=alias[id]||id;
   let page=bySlug[id]?'game':titles[id]?id:'home';
-  if(page==='game'&&G!==bySlug[id]){G=bySlug[id];fillGamePage();if(V)loadGame()}
+  if(page==='game'&&G!==bySlug[id]){G=bySlug[id];fillGamePage();renderGame();if(V)loadGame()}
   pages.forEach(p=>p.classList.toggle('on',p.dataset.page===page));
   const navId=page==='game'?'games':page;
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navId)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -315,9 +461,9 @@ function route(){
   if(!first){window.scrollTo(0,0);const h=document.querySelector('[data-page="'+page+'"] h1');if(h)h.focus()}
   first=false;
   if(page==='home')requestAnimationFrame(()=>go(cur));
-  if(page==='game'){initViewer();if(V)V.wake()}
+  if(page==='game'){initViewer();watchComments();if(V)V.wake()}
 }
-window.addEventListener('hashchange',()=>{try{curId=location.hash.slice(1)}catch(e){}route()});
+window.addEventListener('hashchange',route);
 $('skipLink').addEventListener('click',e=>{e.preventDefault();const h=document.querySelector('[data-page].on h1');(h||$('main')).focus()});
 
 /* ================= 3D viewer ================= */
@@ -424,9 +570,13 @@ document.querySelector('.ctl').addEventListener('click',e=>{
   c.update();V.wake();
 });
 
+/* ================= download (counts toward downloads) ================= */
+$('dlBtn').addEventListener('click',()=>{countDownload(G.id);$('dlmsg').textContent='Download started.'});
+
 fillGamePage();
-renderCards();
+renderAll();
 route();
+startData();
 }
 </script>
 </body>
