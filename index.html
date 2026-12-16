@@ -314,12 +314,166 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
   </div>
 </section>
 
+<style>
+.why h1{margin-bottom:.2em}
+.why .wlead{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.1;color:#d9607a;margin:0 0 14px;max-width:20ch}
+.why .wlead span{color:#c4865a}
+.why p{max-width:62ch}
+.wintro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:clamp(40px,6vw,72px)}
+.wsec{margin-bottom:clamp(40px,6vw,72px)}
+.wsec>h2{font-size:clamp(1.4rem,2.4vw,1.8rem);margin-bottom:6px}
+.wsec>.sub{color:var(--soft);margin:0 0 22px}
+.ph{display:grid;place-items:center;text-align:center;gap:6px;aspect-ratio:4/3;border:2px dashed #e2c2ad;border-radius:18px;background:#fdf0e7;color:#a0785f;padding:16px;font-weight:700}
+.ph svg{width:40px;height:40px;stroke:#c98f5a;fill:none;stroke-width:1.6}
+.ph small{font-weight:400;color:#a68a78;display:block;max-width:26ch}
+.wcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.wcard .ic{width:46px;height:46px;border-radius:14px;background:#fde3d4;display:grid;place-items:center;margin-bottom:12px}
+.wcard .ic svg{width:26px;height:26px;stroke:#b8714a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wcard h3{margin:0 0 6px;font-size:1.1rem}.wcard p{margin:0;color:var(--soft)}
+.wstat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center;background:#fde9de;border-radius:22px;padding:clamp(22px,4vw,40px)}
+.wstat b{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;color:#d9607a}
+.wstat p{margin:0;font-size:1.1rem}.wstat small{display:block;color:var(--soft);margin-top:6px;font-size:.85rem}
+.wsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.wlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.wlist li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.wlist .x{width:32px;height:32px;border-radius:50%;background:#fde3d4;color:#b8714a;display:grid;place-items:center;font-weight:700}
+.wlist b{display:block}.wlist span{color:var(--soft)}
+.wfix{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.wfix figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.wfix img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.wfix .ph{aspect-ratio:1;border-radius:0;border-width:0 0 2px;align-content:center}
+.wfix figcaption{padding:14px 16px}.wfix figcaption b{display:block;margin-bottom:2px}.wfix figcaption span{color:var(--soft)}
+.wnext{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px)}
+.wnext ul{margin:12px 0 22px;padding-left:1.2em}.wnext li{margin-bottom:6px}
+.wsrc{margin-top:28px;color:var(--soft)}
+.wsrc summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.wsrc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:760px){.wintro,.wsplit{grid-template-columns:1fr}.wstat{grid-template-columns:1fr}}
+</style>
 <section data-page="my-why" aria-labelledby="h-why">
-  <div class="wrap"><h1 id="h-why" tabindex="-1">My Why</h1></div>
+  <div class="wrap why">
+    <div class="wintro">
+      <div>
+        <h1 class="wlead" id="h-why" tabindex="-1">Game night should include <span>everyone.</span></h1>
+        <p>Most board games are made for people who can see. They use colors, pictures and small print, and when someone feels their way around the board, pieces get knocked over. I wanted to make games that blind and sighted players can enjoy together, at the same table, without anyone needing help.</p>
+      </div>
+      <div class="ph" role="img" aria-label="Photo placeholder: you designing or 3D printing a game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Your photo here<small>You designing or printing a game</small></div>
+    </div>
+
+    <section class="wsec" aria-labelledby="h-w1">
+      <h2 id="h-w1">Why board games matter</h2>
+      <p class="sub">Games are more than fun. They’re one of the easiest ways to spend time together.</p>
+      <div class="wcards">
+        <div class="wcard"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12 20c0-3.3 2-6 4-6 3.3 0 6 2.7 6 6"/></svg></div><h3>Bring people together</h3><p>Friends and family laugh, talk and play as a team.</p></div>
+        <div class="wcard"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div><h3>Keep minds sharp</h3><p>Remembering, planning ahead and solving problems.</p></div>
+        <div class="wcard"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/><path d="M15 5l4 4M19 5l-4 4M5 15.5h5M7.5 13v5"/></svg></div><h3>Help kids learn</h3><p>Counting, matching and taking turns, all through play.</p></div>
+      </div>
+    </section>
+
+    <section class="wsec" aria-label="How many people have vision problems">
+      <div class="wstat"><b>2.2 billion</b><p>people around the world live with some kind of vision problem. Many of them would love a game night that works for them too.<small>Source: World Health Organization</small></p></div>
+    </section>
+
+    <section class="wsec wsplit" aria-labelledby="h-w2">
+      <div>
+        <h2 id="h-w2">What gets in the way</h2>
+        <p class="sub">Some accessible games exist, but they don’t always work well.</p>
+        <ul class="wlist">
+          <li><span class="x" aria-hidden="true">1</span><div><b>Colors carry the information</b><span>Red vs. blue doesn’t help if you can’t see it.</span></div></li>
+          <li><span class="x" aria-hidden="true">2</span><div><b>Pieces feel the same</b><span>Pieces that only look different are hard to tell apart by touch.</span></div></li>
+          <li><span class="x" aria-hidden="true">3</span><div><b>Pieces slide around</b><span>Feeling the board can knock the whole game out of place.</span></div></li>
+          <li><span class="x" aria-hidden="true">4</span><div><b>Hard to get</b><span>The few options out there can be expensive and take over a week to arrive.</span></div></li>
+          <li><span class="x" aria-hidden="true">5</span><div><b>Not everyone reads braille</b><span>Many blind people don’t, so raised shapes matter too.</span></div></li>
+        </ul>
+      </div>
+      <div class="ph" role="img" aria-label="Photo placeholder: a regular board game that's hard to play by touch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Your photo here<small>A regular board game that’s hard to play by touch</small></div>
+    </section>
+
+    <section class="wsec" aria-labelledby="h-w3">
+      <h2 id="h-w3">How my games are different</h2>
+      <p class="sub">Every design choice comes from what makes a game easy to play by touch.</p>
+      <div class="wfix">
+        <figure><img src="upload-to-github/img%202/tic-tac-toe/2.jpg" alt="Close-up of an X piece with raised braille dots" loading="lazy"><figcaption><b>Shapes you can feel</b><span>X and O pieces have totally different shapes, so you never mix them up.</span></figcaption></figure>
+        <figure><img src="upload-to-github/img%202/tic-tac-toe/1.jpg" alt="Tic-tac-toe board with deep wells holding the pieces" loading="lazy"><figcaption><b>Pieces stay put</b><span>Deep wells hold every piece, so feeling the board won’t move anything.</span></figcaption></figure>
+        <figure><img src="upload-to-github/img%202/matching-game/3.jpg" alt="Heart tiles with a raised heart and braille below it" loading="lazy"><figcaption><b>Braille and symbols</b><span>Braille for those who read it, raised symbols for those who don’t.</span></figcaption></figure>
+        <figure><img src="upload-to-github/img%202/matching-game/1.jpg" alt="Bright red tiles next to a white case" loading="lazy"><figcaption><b>Bright, bold colors</b><span>Strong contrast helps players with some vision.</span></figcaption></figure>
+        <figure><div class="ph" role="img" aria-label="Photo placeholder: a 3D printer making a game piece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Your photo here<small>Your 3D printer making a piece</small></div><figcaption><b>Free to print at home</b><span>Download the files and print same-day. Lost a piece? Just print another.</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wsec wsplit" aria-labelledby="h-w4">
+      <div class="wnext">
+        <h2 id="h-w4" style="margin-bottom:4px">What’s next</h2>
+        <ul>
+          <li>Testing my games with blind and low-vision players, and improving them from what I learn</li>
+          <li>Tactile Dominoes, with raised dots you can count without looking</li>
+          <li>More classic games, made for everyone to play together</li>
+        </ul>
+        <div class="hacts"><a class="hbtn1" href="#games"><b aria-hidden="true"><svg class="ico"><use href="#i-down"/></svg></b>Try a game</a><a class="hbtn2" href="#about">Share your feedback</a></div>
+      </div>
+      <div class="ph" role="img" aria-label="Photo placeholder: someone playing one of your games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Your photo here<small>Family or friends playing one of your games</small></div>
+    </section>
+
+    <details class="wsrc"><summary>Where I learned</summary>
+      <ul>
+        <li>American Printing House for the Blind (APH): board game adaptations</li>
+        <li>University of Colorado, Build a Better Book: accessible games</li>
+        <li>National Library of Medicine: research on board games and on 3D-printed tactile materials</li>
+        <li>NC State: Universal Design</li>
+        <li>American Foundation for the Blind and National Federation of the Blind</li>
+      </ul>
+    </details>
+  </div>
 </section>
 
+<style>
+.about{max-width:980px}
+.about .aintro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;margin-bottom:clamp(32px,5vw,48px)}
+.about .ph.port{width:clamp(150px,20vw,210px);aspect-ratio:1;border-radius:50%;padding:10px;font-size:.9rem}
+.about .ph.port small{font-size:.8rem}
+.about .aintro .wlead{margin-bottom:10px}
+.about .aintro p{margin:0;font-size:1.15rem;line-height:1.65}
+.about .astory{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.5vw,36px);margin-bottom:clamp(32px,5vw,48px)}
+.about h2{font-size:clamp(1.35rem,2.3vw,1.7rem);margin:0 0 12px}
+.about .astory p{font-size:1.05rem;line-height:1.7;margin:0 0 12px}
+.about .quote{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.3;color:#c4865a;border-left:4px solid #f6b79a;padding:2px 0 2px 16px;margin:16px 0 0!important}
+.about .anow p{margin:0 0 16px;font-size:1.05rem}
+.about .aphotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.about .aphotos .ph{aspect-ratio:4/3}
+@media(max-width:760px){.about .aintro{grid-template-columns:1fr;justify-items:start}.about .astory{grid-template-columns:1fr}.about .aphotos{grid-template-columns:1fr 1fr}}
+</style>
 <section data-page="about" aria-labelledby="h-about">
-  <div class="wrap"><h1 id="h-about" tabindex="-1">About</h1></div>
+  <div class="wrap why about">
+    <div class="aintro">
+      <div class="ph port" role="img" aria-label="Photo placeholder: a photo of you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Your photo<small>A photo of you</small></div>
+      <div>
+        <h1 class="wlead" id="h-about" tabindex="-1">Hi, I’m <span>Asha Valliappan.</span></h1>
+        <p>I’m a 10th grader at The Pingry School in New Jersey. I love 3D printing, engineering, and designing things that solve real problems.</p>
+      </div>
+    </div>
+
+    <section class="astory" aria-labelledby="h-a1">
+      <div>
+        <h2 id="h-a1">It started with my grandmother</h2>
+        <p>For years, my grandmother lived with severe glaucoma and macular degeneration. Last year, she lost her sight in both eyes, and she had to relearn things she’d done with us for years, like knitting and cooking.</p>
+        <p>It made me think about the things I love doing with my family, like playing board games. Almost every board game depends on sight, and very few are made for people who are blind.</p>
+        <p class="quote">So I started designing games my whole family can play together, whether or not someone can see.</p>
+      </div>
+      <div class="ph" role="img" aria-label="Photo placeholder: you with your grandmother or family"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Your photo here<small>You with your grandmother or family</small></div>
+    </section>
+
+    <section class="anow" aria-labelledby="h-a2">
+      <h2 id="h-a2">What I do now</h2>
+      <p>I design fully 3D-printed board and tabletop games, built for accessibility from the very first sketch.</p>
+      <div class="aphotos">
+        <div class="ph" role="img" aria-label="Photo placeholder: your 3D printer or workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Your photo here<small>Your printer or workspace</small></div>
+        <div class="ph" role="img" aria-label="Photo placeholder: an early prototype"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Your photo here<small>An early prototype</small></div>
+        <div class="ph" role="img" aria-label="Photo placeholder: your family playing a game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Your photo here<small>Your family playing</small></div>
+      </div>
+      <div class="hacts" style="margin-top:24px"><a class="hbtn1" href="#games"><b aria-hidden="true"><svg class="ico"><use href="#i-down"/></svg></b>Try a game</a><a class="hbtn2" href="#my-why">Read my why</a></div>
+    </section>
+  </div>
 </section>
 
 </main>
