@@ -32,7 +32,7 @@ a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%;heigh
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 5C19 15.6 12 20 12 20z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></g></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 5C19 15.6 12 20 12 20z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
@@ -193,6 +193,13 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
 .thumbs button[aria-pressed=true]{border-color:var(--ink)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .desc{margin:0 0 4px;line-height:1.6}
+.panel [hidden]{display:none!important}
+@media(max-width:480px){.buybig .bp{display:none}}
+.modesw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--lav);margin-bottom:16px}
+.modesw button{min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--soft);font:inherit;font-weight:700;cursor:pointer}
+.modesw button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(59,42,34,.12)}
+.free.ship{background:#fde9c9;color:#7a5440}
+.buybig{text-decoration:none}.buybig[aria-disabled="true"]{background:var(--lav);color:var(--soft);box-shadow:none;cursor:default}
 .flabel{display:block;font-weight:700;margin:18px 0 6px}
 .sizesel{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--lav2);background:var(--card);color:var(--ink);font:inherit;font-size:1rem;margin-bottom:16px;cursor:pointer}
 .dlrow{display:flex;gap:10px}.dlrow .bigdl{flex:1;width:auto}
@@ -244,15 +251,17 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
       </div>
       <div class="thumbs" id="thumbs" role="group" aria-label="Photos and 3D view"></div>
       </div>
-      <aside class="panel" aria-label="Download">
-        <span class="free" style="font-size:1.05rem;padding:6px 14px;margin-bottom:12px">Free download</span>
+      <aside class="panel" id="panelAside" aria-label="Download">
+        <div class="modesw" role="group" aria-label="Choose how to get this game"><button type="button" data-mode="dl" aria-pressed="true">Download files</button><button type="button" data-mode="buy" aria-pressed="false">Buy printed set</button></div>
+        <span class="free" id="modeBadge" style="font-size:1.05rem;padding:6px 14px;margin-bottom:12px">Free download</span>
         <h1 id="h-game" tabindex="-1"></h1>
         <div class="stats" id="gStats"></div>
         <p class="desc" id="gDesc"></p>
         <label class="flabel" for="sizeSel">Size</label>
         <select class="sizesel" id="sizeSel"></select>
-        <div class="dlrow"><a class="bigdl" id="dlBtn" href="#" download style="text-decoration:none"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download STL</a><button class="bigheart" id="bigHeart" type="button" aria-pressed="false" aria-label="Like" title="Like"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+        <div class="dlrow"><a class="bigdl" id="dlBtn" href="#" download style="text-decoration:none"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download STL</a><a class="bigdl buybig" id="buyBtn" hidden target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span id="buyLabel">Buy printed set</span></a><button class="bigheart" id="bigHeart" type="button" aria-pressed="false" aria-label="Like" title="Like"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
         <p class="fileinfo" id="fileinfo"></p>
+        <p class="fileinfo" id="buyinfo" hidden><span>Printed &amp; shipped to you</span><span>Secure checkout by Stripe</span></p>
         <p class="status" id="dlmsg" role="status" aria-live="polite"></p>
         <ul class="inc" aria-label="What’s included" id="incList"></ul>
       </aside>
@@ -682,6 +691,18 @@ function setMedia(i){media=i;const ph=$('photoBox'),vb=$('viewerBox');
   $('thumbs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===String(i)));
   if(i==='3d'){ph.hidden=true;vb.hidden=false;initViewer();if(V){V.fit();V.wake()}}
   else{const p=G.photos[i]||G.photos[0];vb.hidden=true;ph.hidden=false;const im=$('mainPic');im.src=p.src;im.alt=p.alt}}
+let gMode='dl';
+function setMode(m,push){gMode=m==='buy'?'buy':'dl';const buy=gMode==='buy',x=shopLive(G);
+  document.querySelectorAll('.modesw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===gMode)));
+  const bd=$('modeBadge');bd.classList.toggle('ship',buy);bd.textContent=buy?(x&&x.price?x.price+' · shipped to you':'Printed set'):'Free download';
+  $('dlBtn').hidden=buy;$('fileinfo').hidden=buy;$('dlmsg').hidden=buy;$('buyinfo').hidden=!buy;
+  const bb=$('buyBtn');bb.hidden=!buy;
+  if(x){bb.href=x.link;bb.removeAttribute('aria-disabled');bb.removeAttribute('tabindex');$('buyLabel').innerHTML='Buy printed set'+(x.price?'<span class="bp"> · '+esc(x.price)+'</span>':'')}
+  else{bb.removeAttribute('href');bb.setAttribute('aria-disabled','true');bb.setAttribute('tabindex','-1');$('buyLabel').textContent='Printed sets coming soon'}
+  $('panelAside').setAttribute('aria-label',buy?'Buy':'Download');
+  document.title=G.name+(buy?' (printed set)':'')+' · InstantPrintz';
+  if(push)history.replaceState(null,'','#'+G.slug+(buy?'/buy':''));}
+document.querySelector('.modesw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.mode,true)});
 function fillGamePage(){
   $('h-game').textContent=G.name;$('gDesc').textContent=G.desc||'';
   $('incList').innerHTML=G.includes.map(([n,c])=>`<li><span>${esc(n)}</span><b>× ${c}</b></li>`).join('');
@@ -746,7 +767,7 @@ const SHOP={
   'matching-game':{link:'', price:''}
 };
 const shopLive=g=>{const x=SHOP[g.slug];return x&&/^https:\/\/buy\.stripe\.com\//.test(x.link)?x:null};
-$('shopCards').innerHTML=GAMES.map(g=>{const x=shopLive(g);return `<article class="mcard shopcard"><a class="cover" href="#${g.slug}" tabindex="-1" aria-hidden="true"><img src="${g.img}" width="1200" height="900" alt="" loading="lazy">${x?(x.price?`<span class="soon live">${esc(x.price)}</span>`:''):'<span class="soon">Coming soon</span>'}</a><h3><a href="#${g.slug}">${esc(g.name)}</a></h3>${x?`<a class="buy live" href="${x.link}" target="_blank" rel="noopener">Buy printed set${x.price?' · '+esc(x.price):''}</a>`:'<button class="buy" type="button" disabled>Printed sets coming soon</button>'}</article>`}).join('');
+$('shopCards').innerHTML=GAMES.map(g=>{const x=shopLive(g);return `<article class="mcard shopcard"><a class="cover" href="#${g.slug}/buy" tabindex="-1" aria-hidden="true"><img src="${g.img}" width="1200" height="900" alt="" loading="lazy">${x?(x.price?`<span class="soon live">${esc(x.price)}</span>`:''):'<span class="soon">Coming soon</span>'}</a><h3><a href="#${g.slug}/buy">${esc(g.name)}</a></h3>${x?`<a class="buy live" href="#${g.slug}/buy">Buy printed set${x.price?' · '+esc(x.price):''}</a>`:'<button class="buy" type="button" disabled>Printed sets coming soon</button>'}</article>`}).join('');
 if(GAMES.some(shopLive))document.querySelectorAll('.shopnote').forEach(n=>n.textContent='Don’t have a 3D printer? Buy a printed set and I’ll ship it to you. Checkout is secure through Stripe.');
 
 /* ================= routing ================= */
@@ -755,7 +776,7 @@ const titles={home:'Home',games:'Games',shop:'Purchase physical games','my-why':
 const alias={'stl-files':'games','stl-tic-tac-toe':'tic-tac-toe',research:'my-why','why-us':'my-why'};
 let first=true;
 function route(){
-  let id=location.hash.slice(1);id=alias[id]||id;
+  let [id,sub]=location.hash.slice(1).split('/');id=alias[id]||id;
   let page=bySlug[id]?'game':titles[id]?id:'home';
   if(page==='game'&&G!==bySlug[id]){G=bySlug[id];fillGamePage();renderGame();if(V)loadGame()}
   pages.forEach(p=>p.classList.toggle('on',p.dataset.page===page));
@@ -765,7 +786,7 @@ function route(){
   document.title=(page==='home'?'':(page==='game'?G.name:titles[page])+' · ')+'InstantPrintz';
   if(!first){window.scrollTo(0,0);const h=document.querySelector('[data-page="'+page+'"] h1');if(h)h.focus()}
   first=false;
-  if(page==='game'){watchComments();if(V&&media==='3d')V.wake()}
+  if(page==='game'){setMode(sub==='buy'?'buy':'dl');watchComments();if(V&&media==='3d')V.wake()}
 }
 window.addEventListener('hashchange',route);
 $('skipLink').addEventListener('click',e=>{e.preventDefault();const h=document.querySelector('[data-page].on h1');(h||$('main')).focus()});
