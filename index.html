@@ -101,10 +101,59 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
 .bdots{display:flex;gap:2px}.bdots button{width:28px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
 .bdots button::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--lav2)}.bdots button[aria-current=true]::after{background:var(--ink);width:22px;border-radius:9px}
 @media(max-width:620px){.slide{grid-template-columns:1fr}.slide .art{justify-self:start;width:100%;max-width:340px;order:-1}}
+.show{margin-top:56px}.show>h2,.ways>h2{margin:0 0 22px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2.4vw,24px);margin-bottom:22px}
+.srow.flip .sphoto{order:2}
+.sphoto{display:block;border-radius:16px;overflow:hidden;aspect-ratio:1;background:var(--lav)}
+.sphoto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.sphoto:hover img{transform:scale(1.03)}
+.sinfo h3{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1;margin:0 0 6px}
+.sinfo h3 a{color:inherit;text-decoration:none}
+.sinfo .tag{font-size:1.15rem;color:var(--soft);margin:0 0 18px}
+.feats{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.feats li{display:flex;gap:12px;align-items:center;font-weight:700}
+.feats li i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lav);display:grid;place-items:center;color:#c0603f;font-style:normal}
+.feats li i svg{width:18px;height:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.facts li{padding:5px 12px;border-radius:999px;background:#fde9c9;color:#7a5440;font-size:.92rem;font-weight:700}
+.sbtns{display:flex;flex-wrap:wrap;gap:10px}
+.sbtns a{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none}
+.sbtns .s1{background:#c98f5a;color:#fff;box-shadow:0 6px 16px rgba(201,143,90,.3)}
+.sbtns .s2{border:2px solid #e9c9b4;color:#7a5440}
+.sbtns .s2.soon{border-style:dashed;color:var(--soft)}
+.sbtns svg{width:20px;height:20px}
+.ways{margin-top:34px}
+.wayrow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.way{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:20px;background:var(--lav);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.way:nth-child(2){background:#fde9c9}
+.way b{font-size:1.25rem}.way span{color:var(--soft)}.way em{font-style:normal;font-weight:700;color:#b8714a;margin-top:8px}
+.way:hover{border-color:#e9c9b4}
+.wico{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:#c0603f;margin-bottom:6px}.wico svg{width:22px;height:22px}
+@media(max-width:760px){.srow{grid-template-columns:1fr}.srow.flip .sphoto{order:0}.wayrow{grid-template-columns:1fr}}
+.pintro{color:var(--soft);font-size:1.1rem;margin:-6px 0 24px;max-width:60ch}
+.cards.wide{max-width:none;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.mcard .ctag{margin:0 14px 10px;color:var(--soft)}
+.mcard .cfoot{margin-top:auto;padding:0 14px 14px}
+.mcard .cbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;background:#c98f5a;color:#fff;font-weight:700;text-decoration:none}
+.mcard .cbtn svg{width:18px;height:18px}
+.mcard .cbox{margin:0 14px 12px;font-size:.92rem;color:var(--soft)}.mcard .cbox b{color:var(--ink)}
+.mcard.next{border:2px dashed #e2c2ad;background:#fdf0e7;justify-content:center;align-items:flex-start;padding:22px;min-height:260px}
+.mcard.next .nk{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#b8875f}
+.mcard.next h3{margin:6px 0 6px;font-family:Fraunces,Georgia,serif;font-size:1.5rem}
+.mcard.next p{margin:0 0 14px;color:var(--soft)}
+.mcard.next a{font-weight:700;color:#b8714a;text-decoration:none}
+.steps{margin-top:48px}.steps h2{margin:0 0 18px}
+.steps ol{list-style:none;counter-reset:st;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps li{counter-increment:st;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:4px}
+.steps li::before{content:counter(st);width:38px;height:38px;border-radius:50%;background:var(--lav);color:#c0603f;display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+.steps li b{font-size:1.1rem}.steps li span{color:var(--soft)}
+.xsell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:22px;padding:20px 24px;border-radius:18px;background:#fde9c9;color:#7a5440;text-decoration:none}
+.xsell b{color:#b8714a}.xsell:hover{background:#fbe0b8}
+@media(max-width:760px){.steps ol{grid-template-columns:1fr}}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;max-width:820px}
 .mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .mcard a.cover{display:block;text-decoration:none;position:relative}
-.free{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:light-dark(#d6f0dd,#1f3d2a);color:light-dark(#1d5232,#bfe8cc);font-weight:700;font-size:.95rem;letter-spacing:.01em}
+.free{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#d6f0dd;color:#1d5232;font-weight:700;font-size:.95rem;letter-spacing:.01em}
 .mcard .free{position:absolute;top:10px;left:10px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .mcard .cover img{aspect-ratio:4/3;width:100%;object-fit:cover;background:var(--lav)}
 .mcard h3{margin:12px 14px 4px;font-size:1.1rem}.mcard h3 a{text-decoration:none}.mcard h3 a:hover{text-decoration:underline}
@@ -136,6 +185,7 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
 .hbtn1:hover{background:#b97f4b}
 .hbtn2{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;border:2px solid #e9c9b4;color:#7a5440;font-weight:700;text-decoration:none}
 .hbtn2:hover{background:#fde9de}
+.sides:empty{display:none}
 .stagecirc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px}
 .bigcirc{position:relative;justify-self:center;width:min(88%,360px);margin:0 30px 40px 0;aspect-ratio:1;border-radius:50%;background:#f6b79a;padding:10px}
 .bigcirc img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#fff}
@@ -152,11 +202,11 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
     <div class="hero">
       <div>
         <h1 id="h-home" tabindex="-1">Braille &amp; <span>Tactile games</span></h1>
-        <p class="tagline">3D printed · Free STL files</p>
-        <p class="lead">I design board games with raised pieces and braille, so blind and sighted players can play together. Every file is free.</p>
+        <p class="tagline">Play by touch · Play together</p>
+        <p class="lead">I design board games with raised pieces and braille, so blind and sighted players can enjoy game night at the same table.</p>
         <div class="hacts">
-          <a class="hbtn1" href="#games"><b aria-hidden="true"><svg class="ico"><use href="#i-down"/></svg></b>Get free STL files</a>
-          <a class="hbtn2" href="#games">See all games</a>
+          <a class="hbtn1" href="#games" id="heroGo"><b aria-hidden="true"><svg class="ico"><use href="#i-down"/></svg></b>Meet the games</a>
+          <a class="hbtn2" href="#my-why">Why I make them</a>
         </div>
       </div>
       <div class="stagecirc">
@@ -164,16 +214,35 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
         <div class="sides" id="heroSides" role="group" aria-label="Choose a photo"></div>
       </div>
     </div>
-    <h2>Game files</h2>
-    <div class="cards" data-cards></div>
+    <section class="show" aria-labelledby="h-show">
+      <h2 id="h-show">Meet the games</h2>
+      <div id="showRows"></div>
+    </section>
+    <section class="ways" aria-labelledby="h-ways">
+      <h2 id="h-ways">Two ways to play</h2>
+      <div class="wayrow">
+        <a class="way" href="#games"><span class="wico"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span><b>Print it yourself</b><span>Free STL files. Print at home, same day.</span><em>Get the files →</em></a>
+        <a class="way" href="#shop"><span class="wico"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg></span><b>Get it printed</b><span id="wayBuy">No printer? I’ll print it and ship it to you.</span><em>Shop printed sets →</em></a>
+      </div>
+    </section>
   </div>
 </section>
 
 <!-- GAMES -->
 <section data-page="games" aria-labelledby="h-games">
   <div class="wrap">
-    <h1 id="h-games" tabindex="-1">Games</h1>
-    <div class="cards" data-cards></div>
+    <h1 id="h-games" tabindex="-1">Download game files</h1>
+    <p class="pintro">Free STL files for every game. Print them at home and play by touch.</p>
+    <div class="cards wide" data-cards></div>
+    <section class="steps" aria-labelledby="h-st1">
+      <h2 id="h-st1">How it works</h2>
+      <ol>
+        <li><b>Download</b><span>Pick a game and get its ZIP of STL files.</span></li>
+        <li><b>Print</b><span>Print each part on any home 3D printer.</span></li>
+        <li><b>Play</b><span>Set it up and play by touch, together.</span></li>
+      </ol>
+    </section>
+    <a class="xsell" href="#shop"><span>No 3D printer?</span><b>Get a printed set shipped to you →</b></a>
   </div>
 </section>
 
@@ -319,8 +388,17 @@ nav a:hover{background:var(--lav)}nav a[aria-current=page]{background:var(--lav)
 <section data-page="shop" aria-labelledby="h-shop">
   <div class="wrap">
     <h1 id="h-shop" tabindex="-1">Purchase physical games</h1>
-    <p class="shopnote">Don’t have a 3D printer? Printed sets will be available here soon.</p>
-    <div class="cards" id="shopCards"></div>
+    <p class="shopnote pintro">Don’t have a 3D printer? Printed sets will be available here soon.</p>
+    <div class="cards wide" id="shopCards"></div>
+    <section class="steps" aria-labelledby="h-st2">
+      <h2 id="h-st2">How ordering works</h2>
+      <ol>
+        <li><b>Choose a game</b><span>Pick a printed set and the size you want.</span></li>
+        <li><b>Check out</b><span>Pay securely through Stripe and add your address.</span></li>
+        <li><b>I print &amp; ship it</b><span>Each set is printed by me and mailed to you.</span></li>
+      </ol>
+    </section>
+    <a class="xsell" href="#games"><span>Have a 3D printer?</span><b>Download the files for free →</b></a>
   </div>
 </section>
 
@@ -510,11 +588,11 @@ const tileClass=face=>(c,z,zmin,zmax,ctr)=>{const dx=c.x-ctr.x,dy=c.y-ctr.y,u=dx
   if(Math.abs(u)>10.3||Math.abs(v)>10.3)return null;if(zmax>face+.15&&zmax<=4.35&&z>face+.05)return 'dot';if(zmin>4.4)return 'sym';return null};
 const GAMES=[
  {id:'match',slug:'matching-game',name:'Braille Matching Game',
-  desc:'Eight square tiles, each with a raised symbol and a braille letter below it: heart, circle, plus, star, triangle, diamond, waves and #. A case with a braille-labelled sliding lid keeps every tile together.',
+  desc:'Sixteen square tiles, two of each symbol, each with a raised symbol and a braille letter below it: heart, circle, plus, star, triangle, diamond, waves and #. A case with a braille-labelled sliding lid keeps every tile together.',
   photos:[{src:PH('matching-game',1),alt:'Red tiles with raised symbols beside a white case with a braille sliding lid'},{src:PH('matching-game',2),alt:'Two sets of printed tiles, regular and mini, showing all eight symbols with braille'},{src:PH('matching-game',3),alt:'A regular and a mini heart tile side by side'},{src:PH('matching-game',4),alt:'Holding a heart tile above the other printed tiles'},{src:PH('matching-game',5),alt:'Two sets of tiles printed in pink and gold filament'}],
   sizes:SIZES,img:BASE+'img/matching.jpg',
   zip:{url:BASE+'downloads/Braille_Matching_Game_stls.zip',name:'Braille_Matching_Game_stls.zip'},info:['10 files','ZIP','1.4 MB','100% free'],
-  includes:[['Case',1],['Sliding lid',1],['Symbol tiles',8]],
+  includes:[['Case',1],['Sliding lid',1],['Symbol tiles',16]],
   colors:{case:[0xf1efe9],lid:[0xf1efe9,0x1f2a2a],tile:[0xe8664a,0x2a1512,0xc4432b]},
   parts:{
    case:{url:BASE+'stl/matching-game/case.stl',col:'case'},
@@ -562,7 +640,12 @@ const UPDATES=[
   {tag:'Game',title:'Tactile Tic-Tac-Toe',text:'Free STL files for the board and pieces are ready to download.',link:'#tic-tac-toe',cta:'Get the files',img:BASE+'img/ttt-board.jpg',alt:'Purple tactile tic-tac-toe board with yellow X and O pieces'},
   {tag:'Coming soon',title:'More games on the way',text:'New tactile games will show up here first.',link:'#games',cta:'See all games',dots:true}
 ];
+GAMES.sort((a,b)=>(b.slug==='tic-tac-toe')-(a.slug==='tic-tac-toe'));
 const bySlug=Object.fromEntries(GAMES.map(g=>[g.slug,g]));
+const SHOWX={
+  'tic-tac-toe':{tag:'Three in a row, played by touch.',feats:['Braille around every edge','X and O feel totally different','Deep wells keep pieces still'],facts:['2 players','Board + 10 pieces']},
+  'matching-game':{tag:'Feel each symbol, read its braille.',feats:['Raised symbol on every tile','Braille letter under each symbol','Sliding case holds every tile'],facts:['16 tiles','Case with braille lid']}
+};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 let toastT=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),3200)}
@@ -661,9 +744,10 @@ function statsHTML(g,name){
     `<span title="Downloads"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>${v('dl')}<span class="sr"> downloads</span></span>`+
     `<span title="Comments"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>${v('cN')}<span class="sr"> comments</span></span>`;
 }
+const NEXTCARD='<article class="mcard next"><span class="nk">Coming next</span><h3>Tactile Dominoes</h3><p>Raised dots you can count without looking.</p><a href="#my-why">See what’s next →</a></article>';
 function renderCards(){
   document.querySelectorAll('[data-cards]').forEach(el=>{
-    el.innerHTML=GAMES.map(g=>`<article class="mcard"><a class="cover" href="#${g.slug}" tabindex="-1" aria-hidden="true"><img src="${g.img}" width="1200" height="900" alt="" loading="lazy"><span class="free">Free</span></a><h3><a href="#${g.slug}">${esc(g.name)}</a><span class="sr"> (free download)</span></h3><div class="stats">${statsHTML(g.id,g.name)}</div></article>`).join('');
+    el.innerHTML=GAMES.map(g=>`<article class="mcard"><a class="cover" href="#${g.slug}" tabindex="-1" aria-hidden="true"><img src="${g.img}" width="1200" height="900" alt="" loading="lazy"><span class="free">Free</span></a><h3><a href="#${g.slug}">${esc(g.name)}</a><span class="sr"> (free download)</span></h3><div class="stats">${statsHTML(g.id,g.name)}</div><div class="cfoot"><a class="cbtn" href="#${g.slug}"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download free</a></div></article>`).join('')+NEXTCARD;
   });
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-like]');if(b)toggleLike(b.dataset.like)});
@@ -732,17 +816,18 @@ $('authRow').addEventListener('click',e=>{if(e.target.closest('#signIn'))googleS
 
 /* ================= hero ================= */
 const HERO=[
-  {src:PH('tic-tac-toe',1),alt:'Purple tactile tic-tac-toe board with yellow X and O pieces',b:'Tic-Tac-Toe',fx:.58,fy:.75,zoom:'braille along the edge of the board'},
-  {src:PH('matching-game',1),alt:'Red braille matching tiles beside a white storage case',b:'Matching Game',fx:.29,fy:.41,zoom:'braille dots on the case lid'},
-  {src:PH('tic-tac-toe',2),alt:'Close-up of an X piece with braille dots',b:'X piece',fx:.5,fy:.44,zoom:'braille dots in the middle of the X piece'},
-  {src:PH('matching-game',3),alt:'Regular and mini heart tiles side by side',b:'Heart tiles',fx:.31,fy:.6,zoom:'braille under the raised heart'}];
+  {src:PH('tic-tac-toe',1),alt:'Purple tactile tic-tac-toe board with yellow X and O pieces',b:'Tic-Tac-Toe',z:1,fx:.58,fy:.75,zoom:'braille along the edge of the board'},
+  {src:PH('matching-game',1),alt:'Red braille matching tiles beside a white storage case',b:'Matching Game',z:2,fx:.29,fy:.41,zoom:'braille dots on the case lid'},
+  {src:PH('tic-tac-toe',2),alt:'Close-up of an X piece with braille dots',b:'X piece',z:3,fx:.5,fy:.44,zoom:'braille dots in the middle of the X piece'},
+  {src:PH('matching-game',3),alt:'Regular and mini heart tiles side by side',b:'Heart tiles',z:4,fx:.31,fy:.6,zoom:'braille under the raised heart'}];
+HERO.splice(0,HERO.length,HERO[1]);/* one photo only: the matching game studio shot */
 const ZOOM=4.2;
 let heroI=0;
 function showHero(i){heroI=i;const h=HERO[i];$('heroImg').src=h.src;$('heroImg').alt=h.alt;
-  const L=$('hLoupe');L.style.backgroundImage=`url("${(typeof BASE!=='undefined'?BASE:'')}hero/zoom-${i+1}.jpg")`;
+  const L=$('hLoupe');L.style.backgroundImage=`url("${(typeof BASE!=='undefined'?BASE:'')}hero/zoom-${h.z}.jpg")`;
   L.setAttribute('aria-label','Zoomed in: '+h.zoom);
   const T=$('hTarget');T.style.left=`calc(10px + ${h.fx} * (100% - 20px))`;T.style.top=`calc(10px + ${h.fy} * (100% - 20px))`;requestAnimationFrame(drawCallout);
-  $('heroSides').innerHTML=HERO.map((x,k)=>k===i?'':`<button type="button" data-h="${k}" aria-label="Show ${esc(x.b)}"><img src="${x.src}" alt=""></button>`).join('')}
+  $('heroSides').innerHTML=HERO.length<2?'':HERO.map((x,k)=>k===i?'':`<button type="button" data-h="${k}" aria-label="Show ${esc(x.b)}"><img src="${x.src}" alt=""></button>`).join('')}
 /* two lines from the small ring to the zoom circle, touching both circles' edges */
 function drawCallout(){const B=document.querySelector('.bigcirc').getBoundingClientRect(),t=$('hTarget').getBoundingClientRect(),l=$('hLoupe').getBoundingClientRect();
   if(!B.width)return;
@@ -752,6 +837,7 @@ function drawCallout(){const B=document.querySelector('.bigcirc').getBoundingCli
   [[th+be,'cl1'],[th-be,'cl2']].forEach(([a,id])=>{const ln=$(id),c=Math.cos(a),s=Math.sin(a);
     ln.setAttribute('x1',x1+r1*c);ln.setAttribute('y1',y1+r1*s);ln.setAttribute('x2',x2+r2*c);ln.setAttribute('y2',y2+r2*s)})}
 const heroRO=new ResizeObserver(()=>drawCallout());heroRO.observe(document.querySelector('.bigcirc'));
+$('heroGo').addEventListener('click',e=>{const t=$('h-show');if(t&&document.querySelector('[data-page="home"].on')){e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 $('heroSides').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)showHero(+b.dataset.h)});
 showHero(0);
 
@@ -767,7 +853,11 @@ const SHOP={
   'matching-game':{link:'', price:''}
 };
 const shopLive=g=>{const x=SHOP[g.slug];return x&&/^https:\/\/buy\.stripe\.com\//.test(x.link)?x:null};
-$('shopCards').innerHTML=GAMES.map(g=>{const x=shopLive(g);return `<article class="mcard shopcard"><a class="cover" href="#${g.slug}/buy" tabindex="-1" aria-hidden="true"><img src="${g.img}" width="1200" height="900" alt="" loading="lazy">${x?(x.price?`<span class="soon live">${esc(x.price)}</span>`:''):'<span class="soon">Coming soon</span>'}</a><h3><a href="#${g.slug}/buy">${esc(g.name)}</a></h3>${x?`<a class="buy live" href="#${g.slug}/buy">Buy printed set${x.price?' · '+esc(x.price):''}</a>`:'<button class="buy" type="button" disabled>Printed sets coming soon</button>'}</article>`}).join('');
+$('shopCards').innerHTML=GAMES.map(g=>{const x=shopLive(g);return `<article class="mcard shopcard"><a class="cover" href="#${g.slug}/buy" tabindex="-1" aria-hidden="true"><img src="${g.img}" width="1200" height="900" alt="" loading="lazy">${x?(x.price?`<span class="soon live">${esc(x.price)}</span>`:''):'<span class="soon">Coming soon</span>'}</a><h3><a href="#${g.slug}/buy">${esc(g.name)}</a></h3><p class="cbox"><b>In the box:</b> ${g.includes.map(([n,c])=>esc(n+' ×'+c)).join(' · ')}</p>${x?`<a class="buy live" href="#${g.slug}/buy">Buy printed set${x.price?' · '+esc(x.price):''}</a>`:'<button class="buy" type="button" disabled>Printed sets coming soon</button>'}</article>`}).join('')+NEXTCARD;
+const chk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('showRows').innerHTML=[...GAMES].sort((a,b)=>(b.slug==='tic-tac-toe')-(a.slug==='tic-tac-toe')).map((g,i)=>{const x=SHOWX[g.slug]||{feats:[],facts:[]},b=shopLive(g),p=(g.photos&&g.photos[0])||{src:g.img,alt:''};
+  return `<article class="srow${i%2?' flip':''}"><a class="sphoto" href="#${g.slug}" tabindex="-1" aria-hidden="true"><img src="${p.src}" alt="" loading="lazy"></a><div class="sinfo"><h3><a href="#${g.slug}">${esc(g.name)}</a></h3>${x.tag?`<p class="tag">${esc(x.tag)}</p>`:''}<ul class="feats">${x.feats.map(t=>`<li><i>${chk}</i>${esc(t)}</li>`).join('')}</ul><ul class="facts">${x.facts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="sbtns"><a class="s1" href="#${g.slug}"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download free</a>${b?`<a class="s2" href="#${g.slug}/buy"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>Buy printed${b.price?' · '+esc(b.price):''}</a>`:`<a class="s2 soon" href="#${g.slug}/buy">Printed set coming soon</a>`}</div></div></article>`}).join('');
+{const ps=GAMES.map(shopLive).filter(Boolean).map(x=>parseFloat((x.price||'').replace(/[^0-9.]/g,''))).filter(n=>n>0);if(ps.length)$('wayBuy').textContent='No printer? I’ll print it and ship it to you. From $'+Math.min(...ps)+'.'}
 if(GAMES.some(shopLive))document.querySelectorAll('.shopnote').forEach(n=>n.textContent='Don’t have a 3D printer? Buy a printed set and I’ll ship it to you. Checkout is secure through Stripe.');
 
 /* ================= routing ================= */
